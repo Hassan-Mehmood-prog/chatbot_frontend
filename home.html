@@ -1,0 +1,21 @@
+<input type="text" id="userInput" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+
+<div id="chatBox"></div>
+
+<script>
+async function sendMessage() {
+    const msg = document.getElementById("userInput").value;
+
+    const res = await fetch("http://localhost:8080/api/chat", {
+        method: "POST",
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({message: msg})
+    });
+
+    const data = await res.json();
+    document.getElementById("chatBox").innerHTML += `<p><b>You:</b> ${msg}</p>`;
+    document.getElementById("chatBox").innerHTML += `<p><b>Bot:</b> ${data.reply}</p>`;
+    document.getElementById("userInput").value = "";
+}
+</script>
