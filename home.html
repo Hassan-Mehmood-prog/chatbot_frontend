@@ -1,21 +1,38 @@
-<input type="text" id="userInput" placeholder="Type message...">
-<button onclick="sendMessage()">Send</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites - Restaurant Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍽️ Delicious Bites</h1>
+            <p>Restaurant Assistant • Available 24/7</p>
+        </div>
 
-<div id="chatBox"></div>
+        <div class="chat-messages" id="chatBox">
+            <div class="welcome-message">
+                <h2>Welcome! 👋</h2>
+                <p>How can we help you today? Ask about our menu, reservations, or hours!</p>
+            </div>
+        </div>
 
-<script>
-async function sendMessage() {
-    const msg = document.getElementById("userInput").value;
+        <div class="chat-input-area">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                >
+                <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
 
-    const res = await fetch("http://localhost:8080/api/chat", {
-        method: "POST",
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({message: msg})
-    });
-
-    const data = await res.json();
-    document.getElementById("chatBox").innerHTML += `<p><b>You:</b> ${msg}</p>`;
-    document.getElementById("chatBox").innerHTML += `<p><b>Bot:</b> ${data.reply}</p>`;
-    document.getElementById("userInput").value = "";
-}
-</script>
+    <script src="script.js"></script>
+</body>
+</html>
