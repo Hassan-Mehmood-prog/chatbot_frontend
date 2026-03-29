@@ -11,6 +11,10 @@
         <div class="header">
             <h1>🍽️ Cheezy Bites</h1>
             <p>Restaurant Assistant • Available 24/7</p>
+            <button class="cart-btn" onclick="toggleCart()">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
         </div>
 
         <div class="chat-messages" id="chatBox">
@@ -29,6 +33,67 @@
                     autocomplete="off"
                 >
                 <button class="send-btn" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h2>🛒 Your Cart</h2>
+                <button class="close-btn" onclick="toggleCart()">✕</button>
+            </div>
+            
+            <div class="cart-items-container" id="cartItemsContainer">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Tax (10%):</span>
+                    <span id="tax">$0.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+            </div>
+            
+            <div class="cart-actions">
+                <button class="btn-bill" onclick="showBill()">
+                    📋 View Bill
+                </button>
+                <button class="btn-confirm" onclick="confirmOrder()">
+                    ✓ Confirm Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Modal -->
+    <div id="billModal" class="bill-modal">
+        <div class="bill-modal-content">
+            <div class="bill-header">
+                <h2>📄 Order Bill</h2>
+                <button class="close-btn" onclick="closeBill()" >✕</button>
+            </div>
+            
+            <div class="bill-details" id="billDetails">
+                <p>No bill available</p>
+            </div>
+            
+            <div class="bill-footer">
+                <button class="btn-print" onclick="printBill()">
+                    🖨️ Print Bill
+                </button>
+                <button class="btn-close" onclick="closeBill()">
+                    Close
+                </button>
             </div>
         </div>
     </div>
